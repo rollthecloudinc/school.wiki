@@ -13,11 +13,18 @@ NOTE: POP-OS can only be installed on 64bit machines.
 
 For Ansible to connect remotely to machines to install software ssh must be set-up. POP OS does not by default some configured with SSH installed. Therefore, SSH must be installed manually via apt package repo.
 
+install ssh server:
 ```bash
 sudo apt update
 sudo apt install openssh-server
 ```
 
+start ssh:
 ```bash
+sudo systemctl start ssh
+```
 
+enable ssh:
+```bash
+sudo systemctl enable ssh
 ```
