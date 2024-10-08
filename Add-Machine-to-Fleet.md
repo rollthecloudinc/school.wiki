@@ -55,3 +55,9 @@ control node:
 ```bash
 ssh-copy-id -i ~/.ssh/id_ed25519.pub tzmijewski@IP_ADDRESS
 ```
+
+## Update hosts file
+
+In the projects hosts file add a new line under [edufleet]. Try to be descriptive with the machine. Ex.
+
+* lenovo_ideapad_3_blue_core_i3_8g = [lenovo=brand]_[ideapad_3=make]_[blue=color]_[core_i3=cpu]_[8g=ram]
