@@ -9,6 +9,24 @@ Once POP-OS installed click option to shut down machine instead of restart. Once
 
 NOTE: POP-OS can only be installed on 64bit machines.
 
+## Passwordless Sudo Set-up
+
+For Ansible to install software sudo is required. However, by default the user (tzmijewski) will not be allowed to elevate to sudo. To allow this requires a slight change to the new machines (target) sudoers file to allow passwordless sudo for the default user (tzmijewski).
+
+```bash
+sudo visudo
+```
+
+```text
+tzmijewski ALL=(ALL) NOPASSWD:ALL
+```
+
+* Then Ctrl+O then enter to write.
+* Then Ctrl+X to exit
+* Then enter file again to verify and exit the same way.
+
+Once this is done default user (tzmijewski) should be authorized to elevate to sudo from ssh connection allowing Ansible to remotely install software on new machine part of fleet.
+
 ## SSH Set-up
 
 For Ansible to connect remotely to machines to install software ssh must be set-up. POP OS does not by default some configured with SSH installed. Therefore, SSH must be installed manually via apt package repo.
