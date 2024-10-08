@@ -46,3 +46,12 @@ enable ssh:
 ```bash
 sudo systemctl enable ssh
 ```
+
+## Copy SSH Key
+
+The public SSH key of the control node needs to e copied to the new machine (target) so that the control node can authenticate and install software remotely via Ansible. Where IP_ADDRESS is the public ip of the new node (new machine/target). Which can be obtained on the new node (target) by running: whoami in the terminal of that machine. The ip is inet: ? - where ? is the ip minus /xx.
+
+control node:
+```bash
+ssh-copy-id -i ~/.ssh/id_ed25519.pub tzmijewski@IP_ADDRESS
+```
